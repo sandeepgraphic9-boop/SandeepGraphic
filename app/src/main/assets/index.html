@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c71920"><title>Sandeep Graphic</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff7f7;color:#222}
+header{background:#c71920;color:white;padding:22px 18px;border-radius:0 0 20px 20px}
+.logo{background:white;color:#c71920;border-radius:12px;padding:9px 12px;font-weight:900;display:inline-block}
+h1{margin:14px 0 4px;font-size:25px}header p{margin:0;font-size:13px}
+nav{display:flex;gap:7px;padding:12px;position:sticky;top:0;background:#fff7f7}
+button{border:0;border-radius:10px;padding:11px 13px;background:#c71920;color:white;font-weight:bold}
+nav button{flex:1;font-size:12px}.wrap{padding:14px}.card{background:white;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 9px #0000000d}
+h2{color:#c71920;font-size:19px;margin:4px 0 12px}.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{background:#fff0f0;padding:16px;border-radius:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:6px 0 12px;font-size:15px}
+.small{font-size:12px;color:#666}.wide{width:100%}.order{border:1px solid #eee;padding:10px;border-radius:10px;margin:8px 0}
+.hidden{display:none}.tag{color:#a00;font-size:12px;font-weight:bold}
+</style></head><body>
+<header><span class="logo">SG</span><h1>SANDEEP GRAPHIC</h1><p>Your Creative Design Partner</p><p>POSTER • BANNER • FLEX • ADVERTISING</p></header>
+<nav>
+<button onclick="show('home')">Home</button><button onclick="show('order')">Order</button><button onclick="show('admin')">Admin</button><button onclick="show('pay')">Payment</button>
+</nav>
+<main class="wrap">
+<section id="home">
+<div class="card"><h2>Welcome to Sandeep Graphic!</h2><p>तुमच्या व्यवसायासाठी आकर्षक आणि प्रोफेशनल डिझाइन.</p>
+<div class="services"><div class="service">🎨 Poster Design</div><div class="service">🪧 Flex & Banner</div><div class="service">📱 Social Media</div><div class="service">💳 Visiting Card</div><div class="service">✨ Logo Design</div><div class="service">🖨️ Print Design</div></div></div>
+<div class="card"><h2>Contact</h2><p>WhatsApp: 8767811640</p><button class="wide" onclick="wa()">WhatsApp संपर्क</button></div>
+</section>
+<section id="order" class="hidden"><div class="card"><h2>नवीन ऑर्डर</h2>
+<label>तुमचे नाव</label><input id="cust" placeholder="ग्राहकाचे नाव">
+<label>मोबाइल नंबर</label><input id="mobile" placeholder="मोबाइल नंबर" inputmode="tel">
+<label>डिझाइन प्रकार</label><select id="service"><option>Poster Design</option><option>Flex & Banner</option><option>Social Media Design</option><option>Visiting Card</option><option>Logo Design</option><option>Other</option></select>
+<label>ऑर्डरची माहिती</label><textarea id="desc" rows="3" placeholder="तुम्हाला कसे डिझाइन हवे आहे?"></textarea>
+<button class="wide" onclick="saveOrder()">ऑर्डर सेव्ह करा</button><p class="small">टीप: या पहिल्या आवृत्तीत ऑर्डर या मोबाइलमध्येच सेव्ह होतात. सर्व ग्राहकांमध्ये शेअर करण्यासाठी ऑनलाइन डेटाबेस जोडणे आवश्यक आहे.</p>
+</div></section>
+<section id="admin" class="hidden"><div class="card"><h2>Admin Login</h2><p class="small">प्रात्यक्षिक आवृत्ती. सुरक्षित Admin authentication अजून सर्व्हरशी जोडलेले नाही.</p>
+<input id="adminpin" type="password" placeholder="तुमचा Admin PIN">
+<button class="wide" onclick="login()">Login</button><div id="adminarea" class="hidden"><h2>ऑर्डर व्यवस्थापन</h2><div id="orders"></div></div>
+</div></section>
+<section id="pay" class="hidden"><div class="card"><h2>UPI Payment</h2><label>रक्कम (₹)</label><input id="amount" type="number" value="500" min="1">
+<p class="small">UPI ID: 8767811640-3@ybl</p><button class="wide" onclick="pay()">UPI App मध्ये पेमेंट करा</button>
+<p class="small">पेमेंट पूर्ण झाल्याची खात्री तुमच्या UPI ॲप/बँक स्टेटमेंटमध्ये करा. ही स्क्रीन पेमेंटची पुष्टी स्वतः पडताळत नाही.</p></div></section>
+</main>
+<script>
+const UPI='8767811640-3@ybl';
+function show(id){['home','order','admin','pay'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function wa(){location.href='https://wa.me/918767811640?text='+encodeURIComponent('Namaskar, mala Sandeep Graphic chi design service havi aahe.');}
+function getOrders(){try{return JSON.parse(localStorage.getItem('sg_orders')||'[]')}catch(e){return []}}
+function saveOrder(){
+ let name=document.getElementById('cust').value.trim(), mob=document.getElementById('mobile').value.trim();
+ if(!name){alert('कृपया नाव भरा.');return}
+ let a=getOrders();a.unshift({id:Date.now(),name,mob,service:document.getElementById('service').value,desc:document.getElementById('desc').value,status:'Pending'});
+ localStorage.setItem('sg_orders',JSON.stringify(a));alert('ऑर्डर या डिव्हाइसमध्ये सेव्ह झाली.');show('home');
+}
+function login(){
+ // Demo-only gate; replace with server-side authentication before public release.
+ if(document.getElementById('adminpin').value!=='SET_YOUR_OWN_PIN'){alert('हा डेमो PIN आहे. कोडमध्ये सुरक्षित PIN सेट केल्याशिवाय लॉगिन होणार नाही.');return}
+ document.getElementById('adminarea').classList.remove('hidden');renderOrders();
+}
+function renderOrders(){
+ let el=document.getElementById('orders'),a=getOrders();
+ el.innerHTML=a.length?'':'<p>अजून ऑर्डर नाहीत.</p>';
+ a.forEach(o=>{let d=document.createElement('div');d.className='order';
+ let t=document.createElement('b');t.textContent=o.name+' — '+o.service;d.appendChild(t);
+ let p=document.createElement('p');p.textContent=(o.mob||'')+' | '+(o.desc||'')+' | '+o.status;d.appendChild(p);
+ let s=document.createElement('select');['Pending','Accepted','In Progress','Completed','Cancelled'].forEach(v=>{let op=document.createElement('option');op.text=v;op.value=v;s.appendChild(op)});s.value=o.status;
+ s.onchange=()=>{let all=getOrders(),i=all.findIndex(x=>x.id===o.id);if(i>=0){all[i].status=s.value;localStorage.setItem('sg_orders',JSON.stringify(all));renderOrders()}};d.appendChild(s);el.appendChild(d);
+ });
+}
+function pay(){
+ let amount=Number(document.getElementById('amount').value);if(!amount||amount<1){alert('योग्य रक्कम भरा.');return}
+ let uri='upi://pay?pa='+encodeURIComponent(UPI)+'&pn='+encodeURIComponent('Sandeep Graphic')+'&am='+amount.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('Graphic Design Order');
+ location.href=uri;
+}
+</script></body></html>
